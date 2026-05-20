@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Amiri } from "next/font/google";
 import "./globals.css";
+import { SmokeBackground } from "@/components/ui/spooky-smoke-animation";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -10,6 +11,12 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const amiri = Amiri({
+  variable: "--font-amiri",
+  subsets: ["arabic"],
+  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
@@ -25,9 +32,33 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${amiri.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-black">
+        {/* Fixed smoke background — sits behind all page content */}
+        <div className="fixed inset-0 pointer-events-none" style={{ zIndex: 0 }}>
+          <SmokeBackground smokeColor="#c8960c" />
+        </div>
+        {/* Page content */}
+        <div className="relative flex flex-col flex-1" style={{ zIndex: 1 }}>
+          {/* Arabic prayer — Basmala */}
+          <div
+            className="w-full text-center py-2 text-sm tracking-widest select-none"
+            style={{
+              fontFamily: 'var(--font-amiri), "Scheherazade New", "Traditional Arabic", serif',
+              fontSize: '1.1rem',
+              lineHeight: 1.8,
+              color: 'rgba(200,150,12,0.7)',
+              borderBottom: '1px solid rgba(200,150,12,0.1)',
+              letterSpacing: '0.04em',
+              direction: 'rtl',
+            }}
+          >
+            رَبِّ زِدْنِي قُوَّةً وَعِلْمًا وَرِزْقًا
+          </div>
+          {children}
+        </div>
+      </body>
     </html>
   );
 }
